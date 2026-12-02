@@ -1,0 +1,63 @@
+local M = {}
+
+function M.printTable(t, indent)
+	indent = indent or ""
+	for k, v in pairs(t) do
+		if type(v) == "table" then
+			print(indent .. tostring(k) .. ": {")
+			M.printTable(v, indent .. "  ")
+			print(indent .. "}")
+		else
+			print(indent .. tostring(k) .. ": " .. tostring(v))
+		end
+	end
+end
+
+function M.readFile(fileName)
+	local filePath = "inputs/" .. fileName .. ".txt"
+	local file, err = io.open(filePath, "r")
+
+	if not file then
+		print("Error opening file: " .. tostring(err))
+	else
+		local content = file:read("*all")
+		file:close()
+		return content
+	end
+end
+
+function M.readFileLines(fileName)
+	local content = M.readFile(fileName)
+
+	local lines = {}
+	for line in content:gmatch("[^\r\n]+") do
+		table.insert(lines, line)
+	end
+
+	return lines
+end
+
+function M.readFileNumbers(fileName)
+	local content = M.readFile(fileName)
+
+	local lines = {}
+	for line in content:gmatch("[^\r\n]+") do
+		table.insert(lines, tonumber(line))
+	end
+
+	return lines
+end
+
+function M.test(name, actual, expected)
+	if actual ~= expected then
+		print(name .. " FAIL: Actual " .. tostring(actual) .. " not equal Expected " .. expected)
+	else
+		print(name .. " PASS!")
+	end
+end
+
+function M.charAt(str, index)
+	return string.sub(str, index, index)
+end
+
+return M
