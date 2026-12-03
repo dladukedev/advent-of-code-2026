@@ -56,6 +56,14 @@ function M.test(name, actual, expected)
 	end
 end
 
+function M.run(day, part, func, data)
+	local startTime = os.clock()
+
+	local result = func(data)
+	local elapsedTime = (os.clock() - startTime) * 1000
+	print(string.format("Day %d Part %d %s in %.2fms", day, part, tostring(result), elapsedTime))
+end
+
 function M.charAt(str, index)
 	return string.sub(str, index, index)
 end

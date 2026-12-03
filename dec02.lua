@@ -57,8 +57,8 @@ end
 local function main()
 	local data = utils.readFile("dec02")
 
-	print("Day 2 Part 1 " .. part1(data))
-	print("Day 2 Part 2 " .. part2(data))
+	utils.run(2, 1, part1, data)
+	utils.run(2, 2, part2, data)
 end
 
 test()

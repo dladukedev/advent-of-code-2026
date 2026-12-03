@@ -66,8 +66,8 @@ end
 local function main()
 	local data = utils.readFileNumbers("dec01")
 
-	print("Day 1 Part 1 " .. part1(data))
-	print("Day 1 Part 2 " .. part2(data))
+	utils.run(1, 1, part1, data)
+	utils.run(1, 2, part2, data)
 end
 
 test()
