@@ -68,4 +68,23 @@ function M.charAt(str, index)
 	return string.sub(str, index, index)
 end
 
+function M.pad(str, len, fill)
+	return str .. string.rep(fill, len - #str)
+end
+
+function M.chunk(str, size)
+	local result = {}
+	local start = 1
+	while start < #str do
+		table.insert(result, string.sub(str, start, start + size - 1))
+		start = start + size
+	end
+
+	if start <= #str then
+		table.insert(result, string.sub(str, start, #str))
+	end
+
+	return result
+end
+
 return M
