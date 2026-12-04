@@ -50,8 +50,8 @@ local function part2(data)
 end
 
 local function test()
-	utils.test("Day 2 Part 1", part1("obbvb"), 16)
-	utils.test("Day 2 Part 2", part2("rybryb"), 32)
+	utils.test(2, 1, part1("obbvb"), 16)
+	utils.test(2, 2, part2("rybryb"), 32)
 end
 
 local function main()

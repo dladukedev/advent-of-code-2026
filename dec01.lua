@@ -59,8 +59,8 @@ local function test()
 		76,
 	}
 
-	utils.test("Day 1 Part 1", part1(testData), 186276)
-	utils.test("Day 1 Part 2", part2(testData), 193050)
+	utils.test(1, 1, part1(testData), 186276)
+	utils.test(1, 2, part2(testData), 193050)
 end
 
 local function main()

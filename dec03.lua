@@ -1,49 +1,68 @@
 local utils = require("utils")
 
-local function countSquares(rows)
+local function getPoints(data)
+	local grid = {}
+
+	for rowIndex, row in ipairs(data) do
+		grid[rowIndex] = {}
+		for colIndex = 1, #row, 1 do
+			if utils.charAt(row, colIndex) == "#" then
+				grid[rowIndex][colIndex] = 1
+			end
+		end
+	end
+
+	return grid
+end
+
+local function findSquare(grid, r1, c1, r2, c2)
+	local offset1 = r2 - r1
+	local offset2 = c2 - c1
+
+	local col1 = c1 - offset1
+	local row1 = r1 + offset2
+
+	local bottomLeft = grid[row1] and grid[row1][col1]
+
+	local col2 = c2 - offset1
+	local row2 = r2 + offset2
+
+	local bottomRight = grid[row2] and grid[row2][col2]
+
+	return bottomRight and bottomLeft
+end
+
+local function countSquares2(data)
+	local grid = getPoints(data)
+
 	local result = {}
 	result.alignedSquares = 0
 	result.rotatedSquares = 0
 
-	for rowIndex, row in ipairs(rows) do
-		for colIndex = 1, #row, 1 do
-			local topLeft = utils.charAt(row, colIndex) == "#"
+	for rowIndex, row in pairs(grid) do
+		for colIndex, col in pairs(row) do
+			for rowIndex2, row2 in pairs(grid) do
+				if rowIndex2 < rowIndex then
+					goto NEXT_ROW
+				end
 
-			if topLeft then
-				for colIndex2 = colIndex + 1, #row, 1 do
-					for rowIndex2 = rowIndex, #rows, 1 do
-						local topRight = utils.charAt(rows[rowIndex2], colIndex2) == "#"
+				for colIndex2, col2 in pairs(row2) do
+					if colIndex2 <= colIndex then
+						goto NEXT_COL
+					end
 
-						local offset1 = rowIndex2 - rowIndex
-						local offset2 = colIndex2 - colIndex
-
-						local col1 = colIndex - offset1
-						local row1 = rowIndex + offset2
-
-						if col1 < 1 or row1 > #rows then
-							break
-						end
-
-						local bottomLeft = utils.charAt(rows[row1], col1) == "#"
-
-						local col2 = colIndex2 - offset1
-						local row2 = rowIndex2 + offset2
-
-						if col2 < 1 or row2 > #rows then
-							break
-						end
-
-						local bottomRight = utils.charAt(rows[row2], col2) == "#"
-
-						if topRight and bottomLeft and bottomRight then
-							if rowIndex == rowIndex2 then
-								result.alignedSquares = result.alignedSquares + 1
-							else
-								result.rotatedSquares = result.rotatedSquares + 1
-							end
+					if findSquare(grid, rowIndex, colIndex, rowIndex2, colIndex2) then
+						if rowIndex == rowIndex2 then
+							result.alignedSquares = result.alignedSquares + 1
+						else
+							result.rotatedSquares = result.rotatedSquares + 1
 						end
 					end
+
+					::NEXT_COL::
 				end
+
+				::NEXT_ROW::
 			end
 		end
 	end
@@ -52,12 +71,12 @@ local function countSquares(rows)
 end
 
 local function part1(data)
-	local result = countSquares(data)
+	local result = countSquares2(data)
 	return result.alignedSquares
 end
 
 local function part2(data)
-	local result = countSquares(data)
+	local result = countSquares2(data)
 	return result.alignedSquares + result.rotatedSquares
 end
 
@@ -70,7 +89,7 @@ local function test()
 		"#.#.#",
 	}
 
-	utils.test("Day 3 Part 1", part1(testData), 5)
+	utils.test(3, 1, part1(testData), 5)
 
 	local testData2 = {
 		"..#....",
@@ -82,7 +101,7 @@ local function test()
 		"....#..",
 	}
 
-	utils.test("Day 3 Part 2", part2(testData2), 6)
+	utils.test(3, 2, part2(testData2), 6)
 end
 
 local function main()

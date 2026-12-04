@@ -48,7 +48,9 @@ function M.readFileNumbers(fileName)
 	return lines
 end
 
-function M.test(name, actual, expected)
+function M.test(day, part, actual, expected)
+	local name = string.format("Day %d Part %d", day, part)
+
 	if actual ~= expected then
 		print(name .. " FAIL: Actual " .. tostring(actual) .. " not equal Expected " .. expected)
 	else

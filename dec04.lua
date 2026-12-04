@@ -59,7 +59,7 @@ local function test()
 		"???",
 	}
 
-	utils.test("Day 4 Part 1", part1(input), 16)
+	utils.test(4, 1, part1(input), 16)
 
 	local input2 = {
 		"rro??",
@@ -78,7 +78,7 @@ local function test()
 		"?r??v?r",
 	}
 
-	utils.test("Day 4 Part 2", part2(input2), 16)
+	utils.test(4, 2, part2(input2), 16)
 end
 
 local function main()
