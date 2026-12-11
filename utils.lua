@@ -30,7 +30,7 @@ function M.readFileLines(fileName)
 	local content = M.readFile(fileName)
 
 	local lines = {}
-	for line in content:gmatch("[^\r\n]+") do
+	for line in content:gmatch("[^\r\n]*") do
 		table.insert(lines, line)
 	end
 
@@ -87,6 +87,18 @@ function M.chunk(str, size)
 	end
 
 	return result
+end
+
+function M.shallowCopy(tbl)
+	local copy = {}
+	for k, v in pairs(tbl) do
+		copy[k] = v
+	end
+	return copy
+end
+
+function M.replaceAt(str, char, index)
+	return string.sub(str, 1, index - 1) .. char .. string.sub(str, index + 1)
 end
 
 return M
